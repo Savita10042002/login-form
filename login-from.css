@@ -1,0 +1,561 @@
+/* ===========================
+   Google Font
+=========================== */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
+
+/* ===========================
+   Reset
+=========================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* ===========================
+   Body
+=========================== */
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: #e2e2e2;
+}
+
+/* ===========================
+   Main Container
+=========================== */
+
+.cont {
+  position: relative;
+  width: 850px;
+  height: 550px;
+  background: #fff;
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
+}
+
+/* ===========================
+   Form Box
+=========================== */
+
+.form-box {
+  position: absolute;
+  width: 50%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  padding: 40px;
+}
+
+/* Login Form */
+
+.form-box.login {
+  left: 0;
+}
+
+/* Register Form */
+
+.form-box.register {
+  right: 0;
+}
+
+/* ===========================
+   Form
+=========================== */
+
+form {
+  width: 100%;
+}
+
+form h1 {
+  font-size: 36px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* ===========================
+   Input Box
+=========================== */
+
+.input-box {
+  position: relative;
+  margin: 20px 0;
+}
+
+.input-box input {
+  width: 100%;
+  padding: 14px 45px 14px 20px;
+  border: none;
+  outline: none;
+  border-radius: 8px;
+  background: #eeeeee;
+  font-size: 16px;
+  color: #333;
+}
+
+.input-box input::placeholder {
+  color: #888;
+}
+
+.input-box i {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  color: #555;
+}
+
+/* ===========================
+   Forgot Password
+=========================== */
+
+.forgot-link {
+  margin: -5px 0 20px;
+  text-align: center;
+}
+
+.forgot-link a {
+  text-decoration: none;
+  color: #333;
+  font-size: 14px;
+}
+
+.forgot-link a:hover {
+  text-decoration: underline;
+}
+
+/* ===========================
+   Button
+=========================== */
+
+.btn {
+  width: 100%;
+  height: 48px;
+  border: none;
+  border-radius: 8px;
+  background: #7494ec;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #5b7fe3;
+}
+
+/* ===========================
+   Paragraph
+=========================== */
+
+form p {
+  text-align: center;
+  margin: 20px 0;
+  color: #555;
+}
+
+/* ===========================
+   Social Icons
+=========================== */
+
+.social-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.social-icon a {
+  width: 40px;
+  height: 40px;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #333;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.social-icon a:hover {
+  background: #7494ec;
+  color: #fff;
+  border-color: #7494ec;
+}
+
+/* ===========================
+   Toggle Box
+=========================== */
+
+.toggle-box {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  background: #7494ec;
+  border-radius: 150px 0 0 150px;
+}
+
+/* ===========================
+   Toggle Panel
+=========================== */
+
+.toggle-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  height: 100%;
+  color: #fff;
+  padding: 40px;
+}
+
+.toggle-panel h1 {
+  font-size: 36px;
+  margin-bottom: 15px;
+}
+
+.toggle-panel p {
+  margin-bottom: 25px;
+}
+
+.toggle-panel .btn {
+  width: 170px;
+  background: transparent;
+  border: 2px solid #fff;
+}
+/* ==========================================
+   LOGIN / REGISTER ANIMATION
+========================================== */
+
+/* Hide Register Form Initially */
+
+.form-box.register {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: 0.6s ease-in-out;
+}
+
+.form-box.login {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: 0.6s ease-in-out;
+}
+
+/* Active State */
+
+.cont.active .form-box.login {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.cont.active .form-box.register {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* ==========================================
+   FORM SLIDING
+========================================== */
+
+.form-box.login {
+  left: 0;
+  transition: all 0.7s ease-in-out;
+}
+
+.cont.active .form-box.login {
+  transform: translateX(-100%);
+}
+
+.form-box.register {
+  right: 0;
+  transform: translateX(100%);
+  transition: all 0.7s ease-in-out;
+}
+
+.cont.active .form-box.register {
+  transform: translateX(0);
+}
+
+/* ==========================================
+   BLUE PANEL
+========================================== */
+
+.toggle-box {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  background: #7494ec;
+  overflow: hidden;
+  transition: 0.7s ease-in-out;
+}
+
+/* Move Panel */
+
+.cont.active .toggle-box {
+  left: 0;
+  border-radius: 150px 0 0 150px;
+}
+
+/* ==========================================
+   TOGGLE PANELS
+========================================== */
+
+.toggle-panel {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  color: #fff;
+  transition: 0.7s ease-in-out;
+}
+
+/* Left Panel */
+
+.toggle-left {
+  left: 0;
+}
+
+/* Right Panel */
+
+.toggle-right {
+  left: 100%;
+}
+
+/* Active Position */
+
+.cont.active .toggle-left {
+  transform: translateX(-100%);
+}
+
+.cont.active .toggle-right {
+  transform: translateX(-100%);
+}
+
+/* ==========================================
+   BUTTON EFFECT
+========================================== */
+
+.toggle-panel .btn {
+  background: transparent;
+  border: 2px solid #fff;
+  color: #fff;
+  transition: 0.3s;
+}
+
+.toggle-panel .btn:hover {
+  background: #fff;
+  color: #7494ec;
+}
+
+/* ==========================================
+   INPUT ANIMATION
+========================================== */
+
+.input-box input {
+  transition: 0.3s;
+}
+
+.input-box input:focus {
+  border: 2px solid #7494ec;
+  background: #fff;
+}
+
+/* ==========================================
+   SOCIAL ICONS
+========================================== */
+
+.social-icons a {
+  transition: 0.3s;
+}
+
+.social-icons a:hover {
+  transform: translateY(-5px);
+}
+
+/* ==========================================
+   BUTTON HOVER
+========================================== */
+
+.btn {
+  transition: 0.3s;
+}
+
+.btn:hover {
+  transform: scale(1.03);
+}
+/* ==========================================
+   TABLET (991px)
+========================================== */
+
+@media (max-width: 991px) {
+  .cont {
+    width: 90%;
+    height: 600px;
+  }
+
+  .form-box {
+    padding: 30px;
+  }
+
+  form h1 {
+    font-size: 30px;
+  }
+}
+
+/* ==========================================
+   MOBILE (768px)
+========================================== */
+
+@media (max-width: 768px) {
+  body {
+    padding: 20px;
+  }
+
+  .cont {
+    width: 100%;
+    max-width: 420px;
+    height: 700px;
+    border-radius: 20px;
+  }
+
+  /* Forms */
+
+  .form-box {
+    width: 100%;
+    height: 60%;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 25px;
+  }
+
+  .form-box.login {
+    transform: translateX(0);
+  }
+
+  .form-box.register {
+    transform: translateX(100%);
+  }
+
+  .cont.active .form-box.login {
+    transform: translateX(-100%);
+  }
+
+  .cont.active .form-box.register {
+    transform: translateX(0);
+  }
+
+  /* Blue Panel */
+
+  .toggle-box {
+    width: 100%;
+    height: 40%;
+    left: 0;
+    top: 0;
+    border-radius: 0 0 80px 80px;
+  }
+
+  .cont.active .toggle-box {
+    top: 60%;
+    left: 0;
+    border-radius: 80px 80px 0 0;
+  }
+
+  /* Toggle Panel */
+
+  .toggle-panel {
+    padding: 20px;
+  }
+
+  .toggle-panel h1 {
+    font-size: 28px;
+  }
+
+  .toggle-panel p {
+    font-size: 14px;
+    margin: 15px 0;
+  }
+
+  .toggle-panel .btn {
+    width: 150px;
+    height: 42px;
+  }
+
+  form h1 {
+    font-size: 28px;
+  }
+
+  .input-box {
+    margin: 15px 0;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE (480px)
+========================================== */
+
+@media (max-width: 480px) {
+  .cont {
+    height: 680px;
+  }
+
+  .form-box {
+    padding: 20px;
+  }
+
+  form h1 {
+    font-size: 24px;
+  }
+
+  .input-box input {
+    font-size: 14px;
+    padding: 12px 40px 12px 15px;
+  }
+
+  .btn {
+    height: 45px;
+    font-size: 15px;
+  }
+
+  .toggle-panel h1 {
+    font-size: 24px;
+  }
+
+  .toggle-panel p {
+    font-size: 13px;
+  }
+
+  .social-icons {
+    gap: 10px;
+  }
+
+  .social-icons a {
+    width: 38px;
+    height: 38px;
+  }
+}
